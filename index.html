@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17130f">
+
+<title>The Lost Things</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=DM+Mono:wght@400;500&display=swap');
+
+:root{
+    --bg:#15110d;
+    --panel:#201a14;
+    --panel2:#282017;
+    --paper:#d8c7a8;
+    --paperDark:#9b896e;
+    --text:#e8dcc8;
+    --muted:#887c6b;
+    --line:#514638;
+    --accent:#bda37c;
+    --danger:#8c6253;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    background:
+        radial-gradient(circle at 50% 0%,#292017 0%,#15110d 55%);
+    color:var(--text);
+    font-family:"DM Mono",monospace;
+    min-height:100vh;
+}
+
+body:before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:.055;
+    background-image:
+        radial-gradient(#fff 1px,transparent 1px);
+    background-size:4px 4px;
+    z-index:100;
+}
+
+button,
+textarea,
+input{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.app{
+    max-width:1150px;
+    margin:auto;
+    padding:20px 18px 70px;
+}
+
+/* HEADER */
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid var(--line);
+    padding:15px 0;
+}
+
+.logo{
+    font-family:"Courier Prime";
+    font-size:20px;
+    letter-spacing:3px;
+}
+
+.header-right{
+    text-align:right;
+    color:var(--muted);
+    font-size:9px;
+}
+
+/* HERO */
+
+.hero{
+    text-align:center;
+    padding:70px 15px 60px;
+}
+
+.hero-small{
+    color:var(--muted);
+    font-size:10px;
+    letter-spacing:4px;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-family:"Courier Prime";
+    font-weight:400;
+    font-size:clamp(55px,11vw,110px);
+    line-height:.82;
+    margin:0;
+    letter-spacing:-4px;
+}
+
+.hero p{
+    max-width:580px;
+    margin:30px auto 0;
+    color:var(--muted);
+    font-size:12px;
+    line-height:2;
+}
+
+/* OBJECTS */
+
+.section-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.section-title h2{
+    font-family:"Courier Prime";
+    font-weight:400;
+    font-size:15px;
+    letter-spacing:2px;
+}
+
+.section-title span{
+    font-size:9px;
+    color:var(--muted);
+}
+
+.objects{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+
+.card{
+    min-height:200px;
+    background:linear-gradient(145deg,var(--panel),#19140f);
+    border:1px solid var(--line);
+    padding:22px;
+    position:relative;
+    overflow:hidden;
+    transition:.25s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    border-color:var(--accent);
+}
+
+.card:after{
+    content:"";
+    position:absolute;
+    width:100px;
+    height:100px;
+    border:1px solid #3c3228;
+    border-radius:50%;
+    right:-50px;
+    bottom:-50px;
+}
+
+.card-icon{
+    font-size:35px;
+    margin-bottom:32px;
+    opacity:.85;
+}
+
+.card-name{
+    font-family:"Courier Prime";
+    font-size:20px;
+    letter-spacing:2px;
+}
+
+.card-desc{
+    color:var(--muted);
+    font-size:9px;
+    line-height:1.6;
+    margin-top:8px;
+}
+
+.card-status{
+    position:absolute;
+    top:14px;
+    right:14px;
+    font-size:8px;
+    color:var(--accent);
+}
+
+.featured{
+    grid-column:span 2;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    border-top:1px solid var(--line);
+    margin-top:60px;
+    padding-top:20px;
+    color:#62584b;
+    font-size:8px;
+    letter-spacing:3px;
+}
+
+/* MODAL */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(7,5,3,.88);
+    z-index:50;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+}
+
+.modal.active{
+    display:flex;
+}
+
+.window{
+    width:min(650px,100%);
+    max-height:90vh;
+    overflow:auto;
+    background:#211a13;
+    border:1px solid #76634c;
+    padding:25px;
+    box-shadow:12px 12px 0 #080604;
+    position:relative;
+}
+
+.window h2{
+    font-family:"Courier Prime";
+    font-size:32px;
+    font-weight:400;
+    margin:0 0 10px;
+}
+
+.window-sub{
+    color:var(--muted);
+    font-size:9px;
+    margin-bottom:20px;
+}
+
+.close{
+    border:1px solid var(--line);
+    background:transparent;
+    color:var(--muted);
+    padding:10px 14px;
+    font-size:9px;
+    margin-top:20px;
+}
+
+.close:hover{
+    color:var(--text);
+    border-color:var(--accent);
+}
+
+/* MAIL */
+
+.envelope{
+    background:#cbbb9d;
+    color:#211a13;
+    padding:30px 22px;
+    font-family:"Courier Prime";
+    min-height:260px;
+    box-shadow:4px 4px 0 #0d0a07;
+    position:relative;
+}
+
+.envelope:before{
+    content:"";
+    position:absolute;
+    inset:12px;
+    border:1px dashed #796b55;
+}
+
+.letter-content{
+    position:relative;
+    z-index:1;
+    line-height:1.9;
+    font-size:12px;
+}
+
+.postmark{
+    font-size:8px;
+    color:#685b47;
+    margin-bottom:20px;
+}
+
+.reply-box{
+    width:100%;
+    min-height:110px;
+    margin-top:15px;
+    resize:vertical;
+    background:#17120e;
+    border:1px solid var(--line);
+    color:var(--text);
+    padding:12px;
+    outline:none;
+}
+
+.action{
+    width:100%;
+    margin-top:10px;
+    padding:13px;
+    border:1px solid var(--accent);
+    background:var(--accent);
+    color:#17120e;
+    font-size:10px;
+    font-weight:bold;
+}
+
+.action.secondary{
+    background:transparent;
+    color:var(--accent);
+}
+
+/* CAMERA */
+
+.camera{
+    background:#11100d;
+    border:1px solid var(--line);
+    padding:16px;
+}
+
+.camera-top{
+    display:flex;
+    justify-content:space-between;
+    font-size:9px;
+    color:var(--muted);
+    margin-bottom:12px;
+}
+
+.viewfinder{
+    min-height:250px;
+    border:1px solid #393128;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:#665d51;
+    background:#080706;
+    font-size:10px;
+    line-height:1.8;
+    overflow:hidden;
+}
+
+.camera-preview{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    display:none;
+}
+
+.camera-controls{
+    display:flex;
+    gap:8px;
+}
+
+.camera-controls button{
+    flex:1;
+}
+
+.film{
+    letter-spacing:3px;
+    color:var(--accent);
+}
+
+.developing{
+    border:1px dashed var(--line);
+    padding:20px;
+    text-align:center;
+    color:var(--muted);
+    line-height:2;
+    margin-top:15px;
+}
+
+.photos{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:8px;
+    margin-top:15px;
+}
+
+.photos img{
+    width:100%;
+    aspect-ratio:1;
+    object-fit:cover;
+    filter:sepia(.25) contrast(.95);
+    border:1px solid #40362b;
+}
+
+/* ARCADE */
+
+.arcade{
+    background:#0d0c0a;
+    border:1px solid #4e4234;
+    padding:20px;
+    text-align:center;
+}
+
+.arcade-screen{
+    height:280px;
+    border:8px solid #332b22;
+    background:#090b08;
+    position:relative;
+    overflow:hidden;
+}
+
+#gameCanvas{
+    width:100%;
+    height:100%;
+}
+
+.score{
+    font-size:12px;
+    margin:15px;
+    color:var(--accent);
+}
+
+/* RADIO */
+
+.radio{
+    border:1px solid var(--line);
+    background:#15110d;
+    padding:25px;
+}
+
+.dial{
+    width:230px;
+    height:230px;
+    border:2px solid #665743;
+    border-radius:50%;
+    margin:auto;
+    position:relative;
+    background:
+        repeating-conic-gradient(
+            from 0deg,
+            #292016 0deg 2deg,
+            transparent 2deg 10deg
+        );
+}
+
+.dial-center{
+    position:absolute;
+    width:25px;
+    height:25px;
+    background:var(--accent);
+    border-radius:50%;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+}
+
+.frequency{
+    text-align:center;
+    font-family:"Courier Prime";
+    font-size:27px;
+    margin:20px;
+}
+
+.radio-message{
+    text-align:center;
+    min-height:50px;
+    color:var(--muted);
+    line-height:1.8;
+    font-size:10px;
+}
+
+/* NEWSPAPER */
+
+.paper{
+    background:#d3c19f;
+    color:#292016;
+    padding:25px;
+    font-family:"Courier Prime";
+}
+
+.paper h3{
+    text-align:center;
+    font-size:32px;
+    border-bottom:3px double #4c412f;
+    padding-bottom:10px;
+}
+
+.paper-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.paper-section{
+    border-top:1px solid #76664e;
+    padding-top:10px;
+}
+
+.paper-section h4{
+    margin:0 0 8px;
+}
+
+.paper-section p{
+    font-size:11px;
+    line-height:1.6;
+}
+
+/* CABINET */
+
+.collection{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+}
+
+.artifact{
+    border:1px solid var(--line);
+    background:#19140f;
+    padding:18px;
+    min-height:120px;
+}
+
+.artifact-number{
+    color:var(--accent);
+    font-size:8px;
+}
+
+.artifact-name{
+    font-family:"Courier Prime";
+    margin-top:20px;
+}
+
+.artifact-desc{
+    color:var(--muted);
+    font-size:8px;
+    margin-top:7px;
+    line-height:1.5;
+}
+
+/* MOBILE */
+
+@media(max-width:750px){
+
+    .objects{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .featured{
+        grid-column:span 2;
+    }
+
+    .collection{
+        grid-template-columns:1fr 1fr;
+    }
+
+}
+
+@media(max-width:480px){
+
+    .app{
+        padding-left:12px;
+        padding-right:12px;
+    }
+
+    .objects{
+        grid-template-columns:1fr;
+    }
+
+    .featured{
+        grid-column:span 1;
+    }
+
+    .hero{
+        padding:55px 5px 45px;
+    }
+
+    .hero h1{
+        letter-spacing:-2px;
+    }
+
+    .collection{
+        grid-template-columns:1fr;
+    }
+
+    .paper-grid{
+        grid-template-columns:1fr;
+    }
+
+    .window{
+        padding:18px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+
+    <div class="logo">
+        THE LOST THINGS
+    </div>
+
+    <div class="header-right">
+        ARCHIVE 001<br>
+        <span id="date"></span>
+    </div>
+
+</header>
+
+
+<section class="hero">
+
+    <div class="hero-small">
+        A DIGITAL MUSEUM OF THINGS WE LEFT BEHIND
+    </div>
+
+    <h1>
+        Things<br>
+        we lost.
+    </h1>
+
+    <p>
+        Before everything became instant, ordinary things had a little more magic.
+        Open the archive. Pick something up. Stay a while.
+    </p>
+
+</section>
+
+
+<div class="section-title">
+
+    <h2>THE ARCHIVE</h2>
+
+    <span id="artifactCount">
+        0 ARTIFACTS
+    </span>
+
+</div>
+
+
+<section class="objects">
+
+
+    <!-- MAIL -->
+
+    <div class="card featured" onclick="openModal('mail')">
+
+        <div class="card-status" id="mailStatus">
+            NEW MAIL
+        </div>
+
+        <div class="card-icon">
+            ✉
+        </div>
+
+        <div class="card-name">
+            MAILBOX
+        </div>
+
+        <div class="card-desc">
+            Someone left a letter for you.
+        </div>
+
+    </div>
+
+
+    <!-- CAMERA -->
+
+    <div class="card" onclick="openModal('camera')">
+
+        <div class="card-status">
+            12 EXP.
+        </div>
+
+        <div class="card-icon">
+            ▣
+        </div>
+
+        <div class="card-name">
+            CAMERA
+        </div>
+
+        <div class="card-desc">
+            Twelve shots. No previews.
+        </div>
+
+    </div>
+
+
+    <!-- ARCADE -->
+
+    <div class="card" onclick="openModal('arcade')">
+
+        <div class="card-icon">
+            ◉
+        </div>
+
+        <div class="card-name">
+            ARCADE
+        </div>
+
+        <div class="card-desc">
+            Someone has beaten your score.
+        </div>
+
+    </div>
+
+
+    <!-- RADIO -->
+
+    <div class="card" onclick="openModal('radio')">
+
+        <div class="card-icon">
+            ⌁
+        </div>
+
+        <div class="card-name">
+            RADIO
+        </div>
+
+        <div class="card-desc">
+            There is something on 97.2 FM.
+        </div>
+
+    </div>
+
+
+    <!-- NEWSPAPER -->
+
+    <div class="card" onclick="openModal('newspaper')">
+
+        <div class="card-icon">
+            ▤
+        </div>
+
+        <div class="card-name">
+            NEWSPAPER
+        </div>
+
+        <div class="card-desc">
+            Today's edition has arrived.
+        </div>
+
+    </div>
+
+
+    <!-- CABINET -->
+
+    <div class="card" onclick="openModal('cabinet')">
+
+        <div class="card-icon">
+            ▥
+        </div>
+
+        <div class="card-name">
+            CABINET
+        </div>
+
+        <div class="card-desc">
+            Everything you've found.
+        </div>
+
+    </div>
+
+
+</section>
+
+
+<footer>
+
+    NOTHING IS REALLY LOST · EST. 2026
+
+</footer>
+
+</div>
+
+
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+
+<div class="window">
+
+    <h2 id="modalTitle"></h2>
+
+    <div class="window-sub" id="modalSub"></div>
+
+    <div id="modalBody"></div>
+
+    <button class="close" onclick="closeModal()">
+        ← RETURN TO ARCHIVE
+    </button>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+/* =========================================================
+   BASIC STATE
+========================================================= */
+
+const today = new Date();
+
+document.getElementById("date").textContent =
+    today.toLocaleDateString(
+        "en-GB",
+        {
+            day:"2-digit",
+            month:"short",
+            year:"numeric"
+        }
+    ).toUpperCase();
+
+
+const saved = JSON.parse(
+    localStorage.getItem("lostThings")
+    ||
+    "{}"
+);
+
+if(!saved.artifacts)
+    saved.artifacts=[];
+
+if(!saved.letters)
+    saved.letters=[];
+
+if(!saved.film)
+    saved.film=[];
+
+if(saved.highScore === undefined)
+    saved.highScore=0;
+
+
+/* =========================================================
+   MODAL SYSTEM
+========================================================= */
+
+function openModal(type){
+
+    document.getElementById("modal").classList.add("active");
+
+    if(type==="mail")
+        showMail();
+
+    if(type==="camera")
+        showCamera();
+
+    if(type==="arcade")
+        showArcade();
+
+    if(type==="radio")
+        showRadio();
+
+    if(type==="newspaper")
+        showNewspaper();
+
+    if(type==="cabinet")
+        showCabinet();
+
+}
+
+
+function closeModal(){
+
+    document.getElementById("modal").classList.remove("active");
+
+}
+
+
+document.getElementById("modal").addEventListener(
+    "click",
+    function(e){
+
+        if(e.target===this)
+            closeModal();
+
+    }
+);
+
+
+/* =========================================================
+   COLLECTION
+========================================================= */
+
+function addArtifact(name,description){
+
+    const exists =
+        saved.artifacts.some(
+            x=>x.name===name
+        );
+
+    if(!exists){
+
+        saved.artifacts.push({
+            name,
+            description,
+            date:new Date().toLocaleDateString()
+        });
+
+        save();
+
+    }
+
+}
+
+
+function save(){
+
+    localStorage.setItem(
+        "lostThings",
+        JSON.stringify(saved)
+    );
+
+    updateCount();
+
+}
+
+
+function updateCount(){
+
+    document.getElementById("artifactCount").textContent =
+        saved.artifacts.length +
+        " ARTIFACT" +
+        (saved.artifacts.length===1?"":"S");
+
+
+}
+
+
+updateCount();
+
+
+/* =========================================================
+   MAILBOX
+========================================================= */
+
+function showMail(){
+
+    document.getElementById("modalTitle").textContent =
+        "MAILBOX";
+
+    document.getElementById("modalSub").textContent =
+        "LETTER #001 · POSTMARK: RAWALPINDI";
+
+    document.getElementById("modalBody").innerHTML = `
+
+        <div class="envelope">
+
+            <div class="letter-content">
+
+                <div class="postmark">
+                    RAWALPINDI · 16 AUG 2026
+                </div>
+
+                Dear stranger,
+
+                <br><br>
+
+                I found this in an old drawer and thought
+                someone should read it.
+
+                <br><br>
+
+                I don't remember writing it.
+
+                <br><br>
+
+                Maybe that is why I'm sending it to you.
+
+                <br><br>
+
+                — A.
+
+            </div>
+
+        </div>
+
+
+        <textarea
+            class="reply-box"
+            id="reply"
+            placeholder="Write something back..."
+        ></textarea>
+
+        <button
+            class="action"
+            onclick="sendLetter()"
+        >
+            SEND LETTER
+        </button>
+
+    `;
+
+}
+
+
+function sendLetter(){
+
+    const text =
+        document.getElementById("reply").value.trim();
+
+    if(!text){
+
+        alert("The letter is empty.");
+
+        return;
+
+    }
+
+    saved.letters.push({
+        text,
+        date:new Date().toLocaleDateString()
+    });
+
+    addArtifact(
+        "LETTER #001",
+        "A letter from a stranger."
+    );
+
+    save();
+
+    document.getElementById("mailStatus").textContent =
+        "LETTER SENT";
+
+    document.getElementById("modalBody").innerHTML = `
+
+        <div class="developing">
+
+            LETTER POSTED.
+
+            <br><br>
+
+            Estimated delivery:
+
+            <br>
+
+            <strong>TOMORROW</strong>
+
+            <br><br>
+
+            Some things are better when they take time.
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================================
+   CAMERA
+========================================================= */
+
+let cameraStream=null;
+
+
+function showCamera(){
+
+    document.getElementById("modalTitle").textContent =
+        "DISPOSABLE CAMERA";
+
+    document.getElementById("modalSub").textContent =
+        "FILM #001 · 12 EXPOSURES";
+
+    document.getElementById("modalBody").innerHTML = `
+
+        <div class="camera">
+
+            <div class="camera-top">
+
+                <span>
+                    LOST THINGS
+                </span>
+
+                <span class="film">
+                    ${12-saved.film.length} EXP.
+                </span>
+
+            </div>
+
+
+            <div class="viewfinder">
+
+                <video
+                    id="cameraVideo"
+                    autoplay
+                    playsinline
+                    style="width:100%;height:250px;object-fit:cover;display:none"
+                ></video>
+
+                <div id="cameraMessage">
+
+                    POINT YOUR CAMERA AT SOMETHING
+                    <br><br>
+                    WORTH REMEMBERING.
+
+                </div>
+
+            </div>
+
+
+            <canvas
+                id="cameraCanvas"
+                style="display:none"
+            ></canvas>
+
+
+            <div class="camera-controls">
+
+                <button
+                    class="action"
+                    onclick="startCamera()"
+                    ${saved.film.length>=12?"disabled":""}
+                >
+                    OPEN CAMERA
+                </button>
+
+                <button
+                    class="action secondary"
+                    onclick="capturePhoto()"
+                    ${saved.film.length>=12?"disabled":""}
+                >
+                    ● TAKE PHOTO
+                </button>
+
+            </div>
+
+
+            <button
+                class="action secondary"
+                onclick="uploadPhoto()"
+                ${saved.film.length>=12?"disabled":""}
+            >
+                USE A PHOTO FROM DEVICE
+            </button>
+
+
+            <input
+                type="file"
+                id="photoUpload"
+                accept="image/*"
+                style="display:none"
+            >
+
+        </div>
+
+
+        <div id="cameraResult"></div>
+
+    `;
+
+    document
+        .getElementById("photoUpload")
+        .addEventListener(
+            "change",
+            handleUpload
+        );
+
+}
+
+
+async function startCamera(){
+
+    if(saved.film.length>=12)
+        return;
+
+    try{
+
+        cameraStream =
+            await navigator.mediaDevices.getUserMedia({
+                video:{
+                    facingMode:{
+                        ideal:"environment"
+                    }
+                },
+                audio:false
+            });
+
+        const video =
+            document.getElementById("cameraVideo");
+
+        video.srcObject=cameraStream;
+
+        video.style.display="block";
+
+        document.getElementById("cameraMessage")
+            .style.display="none";
+
+    }catch(error){
+
+        alert(
+            "Camera access was unavailable. " +
+            "Try GitHub Pages/HTTPS and allow camera permission, " +
+            "or use the photo upload option."
+        );
+
+    }
+
+}
+
+
+function capturePhoto(){
+
+    if(saved.film.length>=12)
+        return;
+
+    const video =
+        document.getElementById("cameraVideo");
+
+    if(
+        !cameraStream ||
+        video.readyState<2
+    ){
+
+        alert(
+            "Open the camera first."
+        );
+
+        return;
+
+    }
+
+    const canvas =
+        document.getElementById("cameraCanvas");
+
+    canvas.width=video.videoWidth;
+
+    canvas.height=video.videoHeight;
+
+    const ctx=canvas.getContext("2d");
+
+    ctx.drawImage(
+        video,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    const image =
+        canvas.toDataURL(
+            "image/jpeg",
+            .82
+        );
+
+    addPhoto(image);
+
+}
+
+
+function uploadPhoto(){
+
+    document
+        .getElementById("photoUpload")
+        .click();
+
+}
+
+
+function handleUpload(e){
+
+    const file=e.target.files[0];
+
+    if(!file)
+        return;
+
+    const reader=new FileReader();
+
+    reader.onload=function(){
+
+        addPhoto(reader.result);
+
+    };
+
+    reader.readAsDataURL(file);
+
+}
+
+
+function addPhoto(image){
+
+    if(saved.film.length>=12)
+        return;
+
+    saved.film.push(image);
+
+    save();
+
+    if(cameraStream){
+
+        cameraStream
+            .getTracks()
+            .forEach(track=>track.stop());
+
+        cameraStream=null;
+
+    }
+
+    if(saved.film.length<12){
+
+        showCamera();
+
+        document.getElementById("cameraResult").innerHTML=`
+
+            <div class="developing">
+
+                PHOTOGRAPH TAKEN.
+
+                <br><br>
+
+                NO PREVIEW AVAILABLE.
+
+                <br><br>
+
+                ${12-saved.film.length}
+                EXPOSURES REMAIN.
+
+            </div>
+
+        `;
+
+    }else{
+
+        developFilm();
+
+    }
+
+}
+
+
+function developFilm(){
+
+    addArtifact(
+        "FILM ROLL #001",
+        "A fully developed disposable camera roll."
+    );
+
+    save();
+
+    document.getElementById("cameraResult").innerHTML=`
+
+        <div class="developing">
+
+            FILM SENT FOR DEVELOPMENT.
+
+            <br><br>
+
+            DEVELOPING...
+
+        </div>
+
+    `;
+
+    setTimeout(()=>{
+
+        document.getElementById("cameraResult").innerHTML=`
+
+            <div class="developing">
+
+                <strong>
+                    YOUR PHOTOGRAPHS ARE READY.
+                </strong>
+
+            </div>
+
+            <div class="photos">
+
+                ${
+                    saved.film
+                    .map(
+                        (x,i)=>
+                        `<img
+                            src="${x}"
+                            alt="Developed photograph ${i+1}"
+                        >`
+                    )
+                    .join("")
+                }
+
+            </div>
+
+        `;
+
+    },1800);
+
+}
+
+
+/* =========================================================
+   ARCADE
+========================================================= */
+
+let gameRunning=false;
+let gameAnimation=null;
+
+
+function showArcade(){
+
+    document.getElementById("modalTitle").textContent =
+        "ARCADE";
+
+    document.getElementById("modalSub").textContent =
+        "MACHINE 07 · HIGH SCORE";
+
+    document.getElementById("modalBody").innerHTML=`
+
+        <div class="arcade">
+
+            <div class="score">
+
+                HIGH SCORE:
+                <span id="highScore">
+                    ${saved.highScore}
+                </span>
+
+            </div>
+
+            <div class="arcade-screen">
+
+                <canvas id="gameCanvas"></canvas>
+
+            </div>
+
+            <button
+                class="action"
+                onclick="startGame()"
+            >
+                START MACHINE
+            </button>
+
+            <div style="
+                color:#716757;
+                font-size:8px;
+                margin-top:12px;
+                line-height:1.7;
+            ">
+
+                MOVE WITH ← →<br>
+                ON MOBILE: DRAG
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+function startGame(){
+
+    if(gameRunning)
+        return;
+
+    gameRunning=true;
+
+    const canvas=
+        document.getElementById("gameCanvas");
+
+    const ctx=
+        canvas.getContext("2d");
+
+    canvas.width=500;
+    canvas.height=300;
+
+    let player={
+        x:230,
+        y:260,
+        w:40,
+        h:15
+    };
+
+    let objects=[];
+
+    let score=0;
+
+    let keys={};
+
+    document.onkeydown=e=>{
+        keys[e.key]=true;
+    };
+
+    document.onkeyup=e=>{
+        keys[e.key]=false;
+    };
+
+
+    function spawn(){
+
+        objects.push({
+            x:Math.random()*470,
+            y:-20,
+            size:14,
+            speed:2+Math.random()*2
+        });
+
+    }
+
+
+    let timer=0;
+
+
+    function loop(){
+
+        if(!gameRunning)
+            return;
+
+        ctx.fillStyle="#080b08";
+        ctx.fillRect(
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+
+        if(keys["ArrowLeft"])
+            player.x-=5;
+
+        if(keys["ArrowRight"])
+            player.x+=5;
+
+        player.x=
+            Math.max(
+                0,
+                Math.min(
+                    canvas.width-player.w,
+                    player.x
+                )
+            );
+
+
+        timer++;
+
+        if(timer%30===0)
+            spawn();
+
+
+        ctx.fillStyle="#bda37c";
+
+        ctx.fillRect(
+            player.x,
+            player.y,
+            player.w,
+            player.h
+        );
+
+
+        objects.forEach(o=>{
+
+            o.y+=o.speed;
+
+            ctx.fillRect(
+                o.x,
+                o.y,
+                o.size,
+                o.size
+            );
+
+
+            if(
+                o.x<player.x+player.w &&
+                o.x+o.size>player.x &&
+                o.y<player.y+player.h &&
+                o.y+o.size>player.y
+            ){
+
+                endGame();
+
+            }
+
+        });
+
+
+        objects=
+            objects.filter(
+                o=>o.y<canvas.height+20
+            );
+
+
+        score++;
+
+        ctx.font="10px monospace";
+
+        ctx.fillText(
+            "SCORE "+score,
+            10,
+            18
+        );
+
+
+        gameAnimation=
+            requestAnimationFrame(loop);
+
+    }
+
+
+    function endGame(){
+
+        gameRunning=false;
+
+        cancelAnimationFrame(
+            gameAnimation
+        );
+
+        if(score>saved.highScore){
+
+            saved.highScore=score;
+
+            addArtifact(
+                "ARCADE SCORE",
+                "You left your initials on Machine 07."
+            );
+
+            save();
+
+        }
+
+        setTimeout(()=>{
+
+            showArcade();
+
+            document.getElementById("modalBody")
+                .insertAdjacentHTML(
+                    "afterbegin",
+                    `<div class="developing">
+                        GAME OVER · SCORE ${score}
+                    </div>`
+                );
+
+        },200);
+
+    }
+
+
+    loop();
+
+}
+
+
+/* =========================================================
+   RADIO
+========================================================= */
+
+const radioStations=[
+
+    {
+        freq:"88.3",
+        text:"Soft jazz. Someone is washing dishes in the background."
+    },
+
+    {
+        freq:"91.7",
+        text:"A man is reading a letter from 1974."
+    },
+
+    {
+        freq:"94.9",
+        text:"Nothing but static."
+    },
+
+    {
+        freq:"97.2",
+        text:"...if you're still listening, don't turn it off."
+    },
+
+    {
+        freq:"101.6",
+        text:"A late-night host is taking calls from strangers."
+    },
+
+    {
+        freq:"104.3",
+        text:"An old advertisement for something that no longer exists."
+    }
+
+];
+
+
+let radioIndex=3;
+
+
+function showRadio(){
+
+    document.getElementById("modalTitle").textContent =
+        "RADIO";
+
+    document.getElementById("modalSub").textContent =
+        "LATE NIGHT BROADCAST";
+
+    const station=
+        radioStations[radioIndex];
+
+    document.getElementById("modalBody").innerHTML=`
+
+        <div class="radio">
+
+            <div class="dial">
+
+                <div class="dial-center"></div>
+
+            </div>
+
+            <div class="frequency">
+                ${station.freq} FM
+            </div>
+
+            <div class="radio-message">
+                ${station.text}
+            </div>
+
+            <div class="camera-controls">
+
+                <button
+                    class="action secondary"
+                    onclick="changeRadio(-1)"
+                >
+                    ←
+                </button>
+
+                <button
+                    class="action secondary"
+                    onclick="changeRadio(1)"
+                >
+                    →
+                </button>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+function changeRadio(direction){
+
+    radioIndex+=direction;
+
+    if(radioIndex<0)
+        radioIndex=radioStations.length-1;
+
+    if(radioIndex>=radioStations.length)
+        radioIndex=0;
+
+    if(
+        radioStations[radioIndex].freq==="97.2"
+    ){
+
+        addArtifact(
+            "97.2 FM",
+            "A strange broadcast from an unknown station."
+        );
+
+        save();
+
+    }
+
+    showRadio();
+
+}
+
+
+/* =========================================================
+   NEWSPAPER
+========================================================= */
+
+function showNewspaper(){
+
+    const days=[
+        "A STRANGER LEFT A LETTER.",
+        "SOMEONE FOUND AN OLD CAMERA.",
+        "THE ARCADE MACHINE REMEMBERS.",
+        "97.2 FM IS STILL BROADCASTING.",
+        "SOMETHING HAS BEEN FOUND."
+    ];
+
+    const headline=
+        days[
+            Math.floor(
+                Math.random()*days.length
+            )
+        ];
+
+
+    document.getElementById("modalTitle").textContent =
+        "THE LOST TIMES";
+
+    document.getElementById("modalSub").textContent =
+        "DAILY EDITION";
+
+    document.getElementById("modalBody").innerHTML=`
+
+        <div class="paper">
+
+            <h3>
+                THE LOST TIMES
+            </h3>
+
+            <div style="
+                text-align:center;
+                font-size:10px;
+                margin-bottom:20px;
+            ">
+                ${today.toLocaleDateString()}
+            </div>
+
+
+            <div class="paper-grid">
+
+                <div class="paper-section">
+
+                    <h4>
+                        TODAY'S HEADLINE
+                    </h4>
+
+                    <p>
+                        ${headline}
+                    </p>
+
+                </div>
+
+
+                <div class="paper-section">
+
+                    <h4>
+                        CLASSIFIED
+                    </h4>
+
+                    <p>
+                        LOST: One blue matchbox.
+                        Last seen near a railway station.
+                        Reward: a story.
+                    </p>
+
+                </div>
+
+
+                <div class="paper-section">
+
+                    <h4>
+                        ON THIS DAY
+                    </h4>
+
+                    <p>
+                        Somewhere in the world,
+                        somebody took a photograph
+                        they would remember forever.
+                    </p>
+
+                </div>
+
+
+                <div class="paper-section">
+
+                    <h4>
+                        WEATHER
+                    </h4>
+
+                    <p>
+                        Look outside.
+                        That's your weather.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================================
+   CABINET
+========================================================= */
+
+function showCabinet(){
+
+    document.getElementById("modalTitle").textContent =
+        "THE CABINET";
+
+    document.getElementById("modalSub").textContent =
+        "YOUR PERSONAL COLLECTION";
+
+    let content="";
+
+
+    if(saved.artifacts.length===0){
+
+        content=`
+
+            <div class="developing">
+
+                YOUR CABINET IS EMPTY.
+
+                <br><br>
+
+                Go find something.
+
+            </div>
+
+        `;
+
+    }else{
+
+        content=`
+
+            <div class="collection">
+
+                ${
+                    saved.artifacts
+                    .map(
+                        (a,i)=>`
+
+                            <div class="artifact">
+
+                                <div class="artifact-number">
+                                    ARTIFACT #${String(i+1).padStart(3,"0")}
+                                </div>
+
+                                <div class="artifact-name">
+                                    ${a.name}
+                                </div>
+
+                                <div class="artifact-desc">
+                                    ${a.description}
+                                    <br><br>
+                                    ${a.date}
+                                </div>
+
+                            </div>
+
+                        `
+                    )
+                    .join("")
+                }
+
+            </div>
+
+        `;
+
+    }
+
+
+    document.getElementById("modalBody").innerHTML=
+        content;
+
+}
+
+
+/* =========================================================
+   KEYBOARD ESCAPE
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    e=>{
+
+        if(e.key==="Escape")
+            closeModal();
+
+    }
+);
+
+</script>
+
+</body>
+</html>
